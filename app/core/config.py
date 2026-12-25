@@ -1,11 +1,13 @@
-﻿from pydantic_settings import BaseSettings, SettingsConfigDict
+﻿
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
     APP_NAME: str = "Chronexa"
     APP_VERSION: str = "0.1.0"
     APP_DESCRIPTION: str = "Smart Academic Planner"
-    DEBUG: bool = True
+
+    DEBUG: bool = False
 
     DATABASE_URL: str = "sqlite:///./chronexa.db"
 
