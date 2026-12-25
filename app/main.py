@@ -6,13 +6,35 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.core.config import settings
+from app.core.logging_config import setup_logging, logger
+
+
+# Initialize application logging.
+setup_logging()
+logger.info("Chronexa application is initializing.")
 
 
 app = FastAPI(
     title=settings.APP_NAME,
     description=settings.APP_DESCRIPTION,
     version=settings.APP_VERSION,
+    debug=settings.DEBUG,
 )
+
+
+# Add basic HTTP security headers.
+@app.middleware("http")
+async def security_headers_middleware(request: Request, call_next):
+    response = await call_next(request)
+
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    response.headers["Permissions-Policy"] = (
+        "camera=(), microphone=(), geolocation=()"
+    )
+
+    return response
 
 
 # Handle HTTP exceptions.
@@ -59,6 +81,11 @@ async def general_exception_handler(
     request: Request,
     exc: Exception,
 ):
+    logger.exception(
+        "Unhandled server error on %s",
+        request.url.path,
+    )
+
     return JSONResponse(
         status_code=500,
         content={
