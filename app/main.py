@@ -1,7 +1,11 @@
 
+from pathlib import Path
+
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
 
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
@@ -14,11 +18,27 @@ setup_logging()
 logger.info("Chronexa application is initializing.")
 
 
+# Configure frontend directories.
+BASE_DIR = Path(__file__).resolve().parent
+
+templates = Jinja2Templates(
+    directory=str(BASE_DIR / "templates")
+)
+
+
 app = FastAPI(
     title=settings.APP_NAME,
     description=settings.APP_DESCRIPTION,
     version=settings.APP_VERSION,
     debug=settings.DEBUG,
+)
+
+
+# Serve static frontend files.
+app.mount(
+    "/static",
+    StaticFiles(directory=str(BASE_DIR / "static")),
+    name="static",
 )
 
 
@@ -98,6 +118,7 @@ async def general_exception_handler(
     )
 
 
+# Existing root endpoint.
 @app.get("/", tags=["General"])
 def root():
     return {
@@ -108,6 +129,17 @@ def root():
     }
 
 
+# Dashboard page.
+@app.get("/dashboard", tags=["Dashboard"])
+def dashboard(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="dashboard.html",
+        context={},
+    )
+
+
+# Existing health check endpoint.
 @app.get("/health", tags=["General"])
 def health_check():
     return {
