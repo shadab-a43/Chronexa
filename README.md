@@ -9,7 +9,7 @@ Chronexa is a Smart Academic Planner designed to help students organize their ac
 - **Project Name:** Chronexa
 - **Version:** 0.1.0
 - **Project Type:** Smart Academic Planner
-- **Development Status:** Phase 1 – Project Foundation
+- **Development Status:** Phase 2 – Dashboard and Personalization (In Progress)
 - **Python Version:** 3.12
 - **Database:** SQLite
 
@@ -19,6 +19,7 @@ Chronexa is a Smart Academic Planner designed to help students organize their ac
 |---|---|
 | Backend | Python, FastAPI |
 | Frontend | HTML, CSS, Vanilla JavaScript |
+| Templating | Jinja2 |
 | Database | SQLite |
 | ORM | SQLAlchemy |
 | Database Migrations | Alembic |
@@ -62,6 +63,8 @@ Each phase includes implementation, testing, bug fixing, manual verification, an
 
 ### Phase 1 – Project Foundation
 
+**Status: Completed**
+
 Implemented components:
 
 - FastAPI application initialization.
@@ -78,12 +81,41 @@ Implemented components:
 - Pytest configuration and automated tests.
 - Separate production and development dependencies.
 
-### Verification
+**Verification:**
 
 - Dependency integrity check: Passed.
 - Database tests: 3 passed.
 - Error handling and security tests: 5 passed.
 - **Total: 8 tests passed.**
+
+### Phase 2 – Dashboard and Personalization
+
+**Status: In Progress**
+
+Implemented components:
+
+- Dashboard page served through FastAPI and Jinja2.
+- Responsive dashboard layout for desktop, tablet, and mobile.
+- Dark and light theme support.
+- Theme preference saved in browser local storage.
+- Student name personalization.
+- Personalized greeting and profile avatar.
+- Settings modal with name and appearance controls.
+- Settings preferences persist after page refresh.
+- Static CSS and JavaScript file serving.
+- Existing root and health endpoints preserved.
+
+**Verification:**
+
+- Dashboard page and static assets: Passed.
+- Theme switching and persistence: Passed.
+- Student name personalization and persistence: Passed.
+- Responsive layout: Manually tested.
+- Settings functionality: Manually tested.
+- Automated dashboard tests: 7 passed.
+- Existing database tests: 3 passed.
+- Existing error handling and security tests: 5 passed.
+- **Total: 15 tests passed.**
 
 ## Getting Started
 
@@ -135,6 +167,10 @@ Application:
 
 `http://127.0.0.1:8000`
 
+Dashboard:
+
+`http://127.0.0.1:8000/dashboard`
+
 Health Check:
 
 `http://127.0.0.1:8000/health`
@@ -174,9 +210,19 @@ Chronexa/
 │   │   ├── base.py
 │   │   └── connection.py
 │   │
+│   ├── static/
+│   │   ├── css/
+│   │   │   └── dashboard.css
+│   │   └── js/
+│   │       └── dashboard.js
+│   │
+│   ├── templates/
+│   │   └── dashboard.html
+│   │
 │   └── main.py
 │
 ├── tests/
+│   ├── test_dashboard.py
 │   ├── test_database.py
 │   └── test_error_handling.py
 │
