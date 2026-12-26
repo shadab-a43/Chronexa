@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1020">
+    <title>Dashboard | Chronexa</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='css/dashboard.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">C</div>
+                <span>Chronexa</span>
+            </div>
+
+            <div class="sidebar-label">WORKSPACE</div>
+
+            <nav class="navigation">
+                <a href="/dashboard" class="nav-link active">
+                    <span>◫</span> Dashboard
+                </a>
+                <a href="#" class="nav-link"><span>▦</span> Timetable</a>
+                <a href="#" class="nav-link"><span>▤</span> Tasks</a>
+                <a href="#" class="nav-link"><span>◷</span> Attendance</a>
+                <a href="#" class="nav-link"><span>▥</span> Analytics</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <button class="nav-link settings-button" id="settings-link" type="button">
+                    <span>⚙</span> Settings
+                </button>
+
+                <div class="user-profile">
+                    <div class="avatar" id="user-avatar">S</div>
+                    <div>
+                        <strong id="student-name">Student</strong>
+                        <small>My Workspace</small>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <p class="breadcrumb">Workspace / Dashboard</p>
+                <button class="theme-toggle" id="theme-toggle" type="button">
+                    ☼ <span>Light Mode</span>
+                </button>
+            </header>
+
+            <section class="welcome-section">
+                <div>
+                    <p class="eyebrow" id="current-date">YOUR ACADEMIC OVERVIEW</p>
+                    <h1>Good day, <span id="student-greeting">Student</span> 👋</h1>
+                    <p class="welcome-subtitle">
+                        Here's what's happening with your academics today.
+                    </p>
+                </div>
+            </section>
+
+            <section class="stats-grid">
+                <article class="stat-card">
+                    <div class="stat-heading">
+                        <span>Today's Classes</span>
+                        <span class="stat-icon blue">▦</span>
+                    </div>
+                    <h2>—</h2>
+                    <p>Classes scheduled for today</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-heading">
+                        <span>Study Hours</span>
+                        <span class="stat-icon purple">◷</span>
+                    </div>
+                    <h2>—</h2>
+                    <p>Study time recorded today</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-heading">
+                        <span>Pending Tasks</span>
+                        <span class="stat-icon orange">▤</span>
+                    </div>
+                    <h2>—</h2>
+                    <p>Tasks waiting for completion</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-heading">
+                        <span>Attendance</span>
+                        <span class="stat-icon green">✓</span>
+                    </div>
+                    <h2>—</h2>
+                    <p>Overall attendance percentage</p>
+                </article>
+            </section>
+
+            <section class="content-grid">
+                <article class="panel schedule-panel">
+                    <div class="panel-header">
+                        <div>
+                            <h3>Today's Schedule</h3>
+                            <p>Your lectures and study sessions</p>
+                        </div>
+                        <span class="panel-tag">TODAY</span>
+                    </div>
+                    <div class="empty-state">
+                        <div class="empty-icon">▦</div>
+                        <h4>No schedule yet</h4>
+                        <p>Your timetable will appear here once you add your classes.</p>
+                    </div>
+                </article>
+
+                <article class="panel next-lecture-panel">
+                    <div class="panel-header">
+                        <div>
+                            <h3>Next Lecture</h3>
+                            <p>Stay ready for your next class</p>
+                        </div>
+                        <span class="stat-icon purple">◷</span>
+                    </div>
+                    <div class="empty-state compact">
+                        <div class="empty-icon">◷</div>
+                        <h4>No upcoming lecture</h4>
+                        <p>Your next lecture countdown will appear here.</p>
+                    </div>
+                </article>
+
+                <article class="panel deadlines-panel">
+                    <div class="panel-header">
+                        <div>
+                            <h3>Upcoming Deadlines</h3>
+                            <p>Keep track of what's due next</p>
+                        </div>
+                    </div>
+                    <div class="empty-state compact">
+                        <div class="empty-icon">▤</div>
+                        <h4>Nothing due yet</h4>
+                        <p>Your upcoming assignments and deadlines will appear here.</p>
+                    </div>
+                </article>
+
+                <article class="panel summary-panel">
+                    <div class="panel-header">
+                        <div>
+                            <h3>Daily Summary</h3>
+                            <p>A quick look at your day</p>
+                        </div>
+                    </div>
+                    <div class="summary-list">
+                        <div class="summary-item">
+                            <span>Classes completed</span>
+                            <strong>—</strong>
+                        </div>
+                        <div class="summary-item">
+                            <span>Tasks completed</span>
+                            <strong>—</strong>
+                        </div>
+                        <div class="summary-item">
+                            <span>Study time</span>
+                            <strong>—</strong>
+                        </div>
+                    </div>
+                </article>
+            </section>
+
+            <footer class="footer">
+                <span>© 2026 Chronexa</span>
+                <span>Plan smarter. Study better.</span>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Personalization Settings -->
+    <div class="settings-overlay" id="settings-overlay" hidden>
+        <section class="settings-modal" role="dialog"
+                 aria-modal="true" aria-labelledby="settings-title">
+
+            <div class="settings-header">
+                <div>
+                    <h2 id="settings-title">Personalization</h2>
+                    <p>Customize your Chronexa experience.</p>
+                </div>
+                <button type="button" id="close-settings"
+                        class="close-settings" aria-label="Close settings">✕</button>
+            </div>
+
+            <form id="settings-form">
+                <label for="name-input">Your display name</label>
+                <input type="text" id="name-input" maxlength="40"
+                       placeholder="Enter your name" required>
+
+                <label for="theme-select">Appearance</label>
+                <select id="theme-select">
+                    <option value="dark">Dark theme</option>
+                    <option value="light">Light theme</option>
+                </select>
+
+                <div class="settings-actions">
+                    <button type="button" id="cancel-settings">Cancel</button>
+                    <button type="submit">Save changes</button>
+                </div>
+
+                <p id="settings-message" role="status"></p>
+            </form>
+        </section>
+    </div>
+
+    <script src="{{ url_for('static', path='js/dashboard.js') }}"></script>
+</body>
+</html>
