@@ -9,7 +9,7 @@ Chronexa is a Smart Academic Planner designed to help students organize their ac
 - **Project Name:** Chronexa
 - **Version:** 0.1.0
 - **Project Type:** Smart Academic Planner
-- **Development Status:** Phase 2 – Dashboard and Personalization (In Progress)
+- **Development Status:** Phase 3 – Academic Management (In Progress)
 - **Python Version:** 3.12
 - **Database:** SQLite
 
@@ -90,7 +90,7 @@ Implemented components:
 
 ### Phase 2 – Dashboard and Personalization
 
-**Status: In Progress**
+**Status: Completed**
 
 Implemented components:
 
@@ -116,6 +116,48 @@ Implemented components:
 - Existing database tests: 3 passed.
 - Existing error handling and security tests: 5 passed.
 - **Total: 15 tests passed.**
+
+### Phase 3 – Academic Management
+
+**Status: In Progress**
+
+#### Subjects Management
+
+Implemented components:
+
+- SQLAlchemy Subject database model.
+- Subject database migration using Alembic.
+- Pydantic schemas for subject creation, updates, and responses.
+- Subject service layer for database operations.
+- REST API endpoints for subject management.
+- Subject creation, listing, retrieval, updating, and deletion.
+- Subject name and semester uniqueness validation.
+- Semester and credit validation.
+- Dashboard integration with a dedicated Subjects page.
+- Add, edit, and delete subject functionality.
+- Semester-based subject filtering.
+- Responsive subject cards and form modal.
+- API error handling and duplicate-subject feedback.
+- Existing dashboard personalization and theme functionality preserved.
+
+**Verification:**
+
+- Subject API and CRUD operations: Passed.
+- Subject validation and duplicate handling: Passed.
+- Subjects frontend integration: Manually tested.
+- Subject creation and persistence after refresh: Passed.
+- Subject editing and deletion: Passed.
+- Semester filtering: Passed.
+- Existing theme and personalization: Passed.
+- Automated subject tests: 8 passed.
+- Full automated test suite: **23 tests passed.**
+
+**Remaining Phase 3 Work:**
+
+- Teachers management.
+- Classrooms management.
+- Lectures and timetable management.
+- Integration testing and final verification.
 
 ## Getting Started
 
@@ -157,7 +199,13 @@ Copy `.env.example` to `.env` and update the settings if required.
 
 Never commit your private `.env` file.
 
-### 6. Start the application
+### 6. Apply database migrations
+
+```bash
+alembic upgrade head
+```
+
+### 7. Start the application
 
 ```bash
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
@@ -210,6 +258,19 @@ Chronexa/
 │   │   ├── base.py
 │   │   └── connection.py
 │   │
+│   ├── models/
+│   │   ├── __init__.py
+│   │   └── subject.py
+│   │
+│   ├── routes/
+│   │   └── subjects.py
+│   │
+│   ├── schemas/
+│   │   └── subject.py
+│   │
+│   ├── services/
+│   │   └── subject_service.py
+│   │
 │   ├── static/
 │   │   ├── css/
 │   │   │   └── dashboard.css
@@ -224,7 +285,8 @@ Chronexa/
 ├── tests/
 │   ├── test_dashboard.py
 │   ├── test_database.py
-│   └── test_error_handling.py
+│   ├── test_error_handling.py
+│   └── test_subjects.py
 │
 ├── logs/
 ├── .env.example
