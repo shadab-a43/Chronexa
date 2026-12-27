@@ -19,8 +19,11 @@
             <div class="sidebar-label">WORKSPACE</div>
 
             <nav class="navigation">
-                <a href="/dashboard" class="nav-link active">
+                <a href="/dashboard" class="nav-link active" data-page="dashboard">
                     <span>◫</span> Dashboard
+                </a>
+                <a href="#" class="nav-link" data-page="subjects">
+                    <span>▧</span> Subjects
                 </a>
                 <a href="#" class="nav-link"><span>▦</span> Timetable</a>
                 <a href="#" class="nav-link"><span>▤</span> Tasks</a>
@@ -45,127 +48,177 @@
 
         <main class="main-content">
             <header class="topbar">
-                <p class="breadcrumb">Workspace / Dashboard</p>
+                <p class="breadcrumb" id="breadcrumb">Workspace / Dashboard</p>
                 <button class="theme-toggle" id="theme-toggle" type="button">
                     ☼ <span>Light Mode</span>
                 </button>
             </header>
 
-            <section class="welcome-section">
-                <div>
-                    <p class="eyebrow" id="current-date">YOUR ACADEMIC OVERVIEW</p>
-                    <h1>Good day, <span id="student-greeting">Student</span> 👋</h1>
-                    <p class="welcome-subtitle">
-                        Here's what's happening with your academics today.
-                    </p>
-                </div>
-            </section>
-
-            <section class="stats-grid">
-                <article class="stat-card">
-                    <div class="stat-heading">
-                        <span>Today's Classes</span>
-                        <span class="stat-icon blue">▦</span>
+            <!-- Dashboard page -->
+            <div id="dashboard-page">
+                <section class="welcome-section">
+                    <div>
+                        <p class="eyebrow" id="current-date">YOUR ACADEMIC OVERVIEW</p>
+                        <h1>Good day, <span id="student-greeting">Student</span> 👋</h1>
+                        <p class="welcome-subtitle">
+                            Here's what's happening with your academics today.
+                        </p>
                     </div>
-                    <h2>—</h2>
-                    <p>Classes scheduled for today</p>
-                </article>
+                </section>
 
-                <article class="stat-card">
-                    <div class="stat-heading">
-                        <span>Study Hours</span>
-                        <span class="stat-icon purple">◷</span>
-                    </div>
-                    <h2>—</h2>
-                    <p>Study time recorded today</p>
-                </article>
-
-                <article class="stat-card">
-                    <div class="stat-heading">
-                        <span>Pending Tasks</span>
-                        <span class="stat-icon orange">▤</span>
-                    </div>
-                    <h2>—</h2>
-                    <p>Tasks waiting for completion</p>
-                </article>
-
-                <article class="stat-card">
-                    <div class="stat-heading">
-                        <span>Attendance</span>
-                        <span class="stat-icon green">✓</span>
-                    </div>
-                    <h2>—</h2>
-                    <p>Overall attendance percentage</p>
-                </article>
-            </section>
-
-            <section class="content-grid">
-                <article class="panel schedule-panel">
-                    <div class="panel-header">
-                        <div>
-                            <h3>Today's Schedule</h3>
-                            <p>Your lectures and study sessions</p>
+                <section class="stats-grid">
+                    <article class="stat-card">
+                        <div class="stat-heading">
+                            <span>Today's Classes</span>
+                            <span class="stat-icon blue">▦</span>
                         </div>
-                        <span class="panel-tag">TODAY</span>
-                    </div>
-                    <div class="empty-state">
-                        <div class="empty-icon">▦</div>
-                        <h4>No schedule yet</h4>
-                        <p>Your timetable will appear here once you add your classes.</p>
-                    </div>
-                </article>
+                        <h2>—</h2>
+                        <p>Classes scheduled for today</p>
+                    </article>
 
-                <article class="panel next-lecture-panel">
-                    <div class="panel-header">
-                        <div>
-                            <h3>Next Lecture</h3>
-                            <p>Stay ready for your next class</p>
+                    <article class="stat-card">
+                        <div class="stat-heading">
+                            <span>Study Hours</span>
+                            <span class="stat-icon purple">◷</span>
                         </div>
-                        <span class="stat-icon purple">◷</span>
-                    </div>
-                    <div class="empty-state compact">
-                        <div class="empty-icon">◷</div>
-                        <h4>No upcoming lecture</h4>
-                        <p>Your next lecture countdown will appear here.</p>
-                    </div>
-                </article>
+                        <h2>—</h2>
+                        <p>Study time recorded today</p>
+                    </article>
 
-                <article class="panel deadlines-panel">
-                    <div class="panel-header">
-                        <div>
-                            <h3>Upcoming Deadlines</h3>
-                            <p>Keep track of what's due next</p>
+                    <article class="stat-card">
+                        <div class="stat-heading">
+                            <span>Pending Tasks</span>
+                            <span class="stat-icon orange">▤</span>
                         </div>
-                    </div>
-                    <div class="empty-state compact">
-                        <div class="empty-icon">▤</div>
-                        <h4>Nothing due yet</h4>
-                        <p>Your upcoming assignments and deadlines will appear here.</p>
-                    </div>
-                </article>
+                        <h2>—</h2>
+                        <p>Tasks waiting for completion</p>
+                    </article>
 
-                <article class="panel summary-panel">
-                    <div class="panel-header">
-                        <div>
-                            <h3>Daily Summary</h3>
-                            <p>A quick look at your day</p>
+                    <article class="stat-card">
+                        <div class="stat-heading">
+                            <span>Attendance</span>
+                            <span class="stat-icon green">✓</span>
                         </div>
+                        <h2>—</h2>
+                        <p>Overall attendance percentage</p>
+                    </article>
+                </section>
+
+                <section class="content-grid">
+                    <article class="panel schedule-panel">
+                        <div class="panel-header">
+                            <div>
+                                <h3>Today's Schedule</h3>
+                                <p>Your lectures and study sessions</p>
+                            </div>
+                            <span class="panel-tag">TODAY</span>
+                        </div>
+                        <div class="empty-state">
+                            <div class="empty-icon">▦</div>
+                            <h4>No schedule yet</h4>
+                            <p>Your timetable will appear here once you add your classes.</p>
+                        </div>
+                    </article>
+
+                    <article class="panel next-lecture-panel">
+                        <div class="panel-header">
+                            <div>
+                                <h3>Next Lecture</h3>
+                                <p>Stay ready for your next class</p>
+                            </div>
+                            <span class="stat-icon purple">◷</span>
+                        </div>
+                        <div class="empty-state compact">
+                            <div class="empty-icon">◷</div>
+                            <h4>No upcoming lecture</h4>
+                            <p>Your next lecture countdown will appear here.</p>
+                        </div>
+                    </article>
+
+                    <article class="panel deadlines-panel">
+                        <div class="panel-header">
+                            <div>
+                                <h3>Upcoming Deadlines</h3>
+                                <p>Keep track of what's due next</p>
+                            </div>
+                        </div>
+                        <div class="empty-state compact">
+                            <div class="empty-icon">▤</div>
+                            <h4>Nothing due yet</h4>
+                            <p>Your upcoming assignments and deadlines will appear here.</p>
+                        </div>
+                    </article>
+
+                    <article class="panel summary-panel">
+                        <div class="panel-header">
+                            <div>
+                                <h3>Daily Summary</h3>
+                                <p>A quick look at your day</p>
+                            </div>
+                        </div>
+                        <div class="summary-list">
+                            <div class="summary-item">
+                                <span>Classes completed</span>
+                                <strong>—</strong>
+                            </div>
+                            <div class="summary-item">
+                                <span>Tasks completed</span>
+                                <strong>—</strong>
+                            </div>
+                            <div class="summary-item">
+                                <span>Study time</span>
+                                <strong>—</strong>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+            </div>
+
+            <!-- Subjects page -->
+            <section id="subjects-page" hidden>
+                <section class="page-heading">
+                    <div>
+                        <p class="eyebrow">ACADEMIC MANAGEMENT</p>
+                        <h1>My Subjects</h1>
+                        <p class="welcome-subtitle">
+                            Manage your subjects and academic details.
+                        </p>
                     </div>
-                    <div class="summary-list">
-                        <div class="summary-item">
-                            <span>Classes completed</span>
-                            <strong>—</strong>
-                        </div>
-                        <div class="summary-item">
-                            <span>Tasks completed</span>
-                            <strong>—</strong>
-                        </div>
-                        <div class="summary-item">
-                            <span>Study time</span>
-                            <strong>—</strong>
-                        </div>
+
+                    <button class="primary-button" id="add-subject-button" type="button">
+                        + Add Subject
+                    </button>
+                </section>
+
+                <section class="subjects-toolbar">
+                    <div>
+                        <h3 id="subject-count">Your Subjects</h3>
+                        <p>Subjects added to your academic workspace</p>
                     </div>
-                </article>
+
+                    <select id="semester-filter" aria-label="Filter by semester">
+                        <option value="all">All Semesters</option>
+                        <option value="1">Semester 1</option>
+                        <option value="2">Semester 2</option>
+                        <option value="3">Semester 3</option>
+                        <option value="4">Semester 4</option>
+                        <option value="5">Semester 5</option>
+                        <option value="6">Semester 6</option>
+                        <option value="7">Semester 7</option>
+                        <option value="8">Semester 8</option>
+                        <option value="9">Semester 9</option>
+                        <option value="10">Semester 10</option>
+                        <option value="11">Semester 11</option>
+                        <option value="12">Semester 12</option>
+                    </select>
+                </section>
+
+                <div id="subjects-message" class="subjects-message"
+                     role="status" aria-live="polite"></div>
+
+                <section id="subjects-list" class="subjects-grid">
+                    <!-- Subjects are loaded from the API. -->
+                </section>
             </section>
 
             <footer class="footer">
@@ -173,6 +226,73 @@
                 <span>Plan smarter. Study better.</span>
             </footer>
         </main>
+    </div>
+
+    <!-- Subject form modal -->
+    <div class="modal-overlay" id="subject-overlay" hidden>
+        <section class="form-modal" role="dialog"
+                 aria-modal="true" aria-labelledby="subject-modal-title">
+
+            <div class="settings-header">
+                <div>
+                    <h2 id="subject-modal-title">Add Subject</h2>
+                    <p>Enter your academic subject details.</p>
+                </div>
+                <button type="button" id="close-subject-modal"
+                        class="close-settings" aria-label="Close form">✕</button>
+            </div>
+
+            <form id="subject-form">
+                <label for="subject-name">Subject name *</label>
+                <input type="text" id="subject-name"
+                       maxlength="100" placeholder="e.g. Database Management Systems"
+                       required minlength="2">
+
+                <label for="subject-code">Subject code</label>
+                <input type="text" id="subject-code"
+                       maxlength="30" placeholder="e.g. CS301">
+
+                <div class="form-row">
+                    <div>
+                        <label for="subject-semester">Semester *</label>
+                        <select id="subject-semester" required>
+                            <option value="">Select semester</option>
+                            <option value="1">Semester 1</option>
+                            <option value="2">Semester 2</option>
+                            <option value="3">Semester 3</option>
+                            <option value="4">Semester 4</option>
+                            <option value="5">Semester 5</option>
+                            <option value="6">Semester 6</option>
+                            <option value="7">Semester 7</option>
+                            <option value="8">Semester 8</option>
+                            <option value="9">Semester 9</option>
+                            <option value="10">Semester 10</option>
+                            <option value="11">Semester 11</option>
+                            <option value="12">Semester 12</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="subject-credits">Credits</label>
+                        <input type="number" id="subject-credits"
+                               min="1" placeholder="e.g. 4">
+                    </div>
+                </div>
+
+                <label for="subject-description">Description</label>
+                <textarea id="subject-description"
+                          placeholder="Optional subject details"></textarea>
+
+                <div class="settings-actions">
+                    <button type="button" id="cancel-subject">Cancel</button>
+                    <button type="submit" id="save-subject-button">
+                        Save Subject
+                    </button>
+                </div>
+
+                <p id="subject-form-message" role="status"></p>
+            </form>
+        </section>
     </div>
 
     <!-- Personalization Settings -->
