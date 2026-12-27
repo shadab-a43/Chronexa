@@ -9,6 +9,7 @@ from fastapi.templating import Jinja2Templates
 
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from app.routes.subjects import router as subjects_router
 from app.core.config import settings
 from app.core.logging_config import setup_logging, logger
 
@@ -41,6 +42,8 @@ app.mount(
     name="static",
 )
 
+# Register API routers.
+app.include_router(subjects_router)
 
 # Add basic HTTP security headers.
 @app.middleware("http")
