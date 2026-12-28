@@ -25,6 +25,9 @@
                 <a href="#" class="nav-link" data-page="subjects">
                     <span>▧</span> Subjects
                 </a>
+                <a href="#" class="nav-link" data-page="teachers">
+                    <span>♙</span> Teachers
+                </a>
                 <a href="#" class="nav-link"><span>▦</span> Timetable</a>
                 <a href="#" class="nav-link"><span>▤</span> Tasks</a>
                 <a href="#" class="nav-link"><span>◷</span> Attendance</a>
@@ -216,8 +219,44 @@
                 <div id="subjects-message" class="subjects-message"
                      role="status" aria-live="polite"></div>
 
-                <section id="subjects-list" class="subjects-grid">
-                    <!-- Subjects are loaded from the API. -->
+                <section id="subjects-list" class="subjects-grid"></section>
+            </section>
+
+            <!-- Teachers page -->
+            <section id="teachers-page" hidden>
+                <section class="page-heading">
+                    <div>
+                        <p class="eyebrow">ACADEMIC MANAGEMENT</p>
+                        <h1>My Teachers</h1>
+                        <p class="welcome-subtitle">
+                            Manage your faculty members and their details.
+                        </p>
+                    </div>
+
+                    <button class="primary-button" id="add-teacher-button" type="button">
+                        + Add Teacher
+                    </button>
+                </section>
+
+                <section class="subjects-toolbar">
+                    <div>
+                        <h3 id="teacher-count">Your Teachers</h3>
+                        <p>Teachers added to your academic workspace</p>
+                    </div>
+
+                    <input
+                        type="search"
+                        id="teacher-search"
+                        placeholder="Search teachers..."
+                        aria-label="Search teachers"
+                    >
+                </section>
+
+                <div id="teachers-message" class="subjects-message"
+                     role="status" aria-live="polite"></div>
+
+                <section id="teachers-list" class="subjects-grid">
+                    <!-- Teachers are loaded from the API. -->
                 </section>
             </section>
 
@@ -291,6 +330,58 @@
                 </div>
 
                 <p id="subject-form-message" role="status"></p>
+            </form>
+        </section>
+    </div>
+
+    <!-- Teacher form modal -->
+    <div class="modal-overlay" id="teacher-overlay" hidden>
+        <section class="form-modal" role="dialog"
+                 aria-modal="true" aria-labelledby="teacher-modal-title">
+
+            <div class="settings-header">
+                <div>
+                    <h2 id="teacher-modal-title">Add Teacher</h2>
+                    <p>Enter your faculty member's details.</p>
+                </div>
+                <button type="button" id="close-teacher-modal"
+                        class="close-settings" aria-label="Close form">✕</button>
+            </div>
+
+            <form id="teacher-form">
+                <label for="teacher-name">Teacher name *</label>
+                <input type="text" id="teacher-name"
+                       maxlength="100" minlength="2"
+                       placeholder="e.g. Dr. Rahul Sharma" required>
+
+                <label for="teacher-department">Department</label>
+                <input type="text" id="teacher-department"
+                       maxlength="100" placeholder="e.g. Computer Science">
+
+                <label for="teacher-designation">Designation</label>
+                <input type="text" id="teacher-designation"
+                       maxlength="100" placeholder="e.g. Assistant Professor">
+
+                <label for="teacher-email">Email</label>
+                <input type="email" id="teacher-email"
+                       maxlength="150" placeholder="e.g. teacher@college.edu">
+
+                <label for="teacher-phone">Phone</label>
+                <input type="tel" id="teacher-phone"
+                       maxlength="20" placeholder="e.g. 9876543210">
+
+                <label for="teacher-description">Description</label>
+                <textarea id="teacher-description"
+                          placeholder="Optional teacher details"></textarea>
+
+                <div class="settings-actions">
+                    <button type="button" id="cancel-teacher">Cancel</button>
+                    <button type="submit" id="save-teacher-button">
+                        Save Teacher
+                    </button>
+                </div>
+
+                <p id="teacher-form-message" role="status"></p>
             </form>
         </section>
     </div>
