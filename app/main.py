@@ -12,7 +12,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from app.routes.subjects import router as subjects_router
 from app.core.config import settings
 from app.core.logging_config import setup_logging, logger
-
+from app.routes.teachers import router as teachers_router
 
 # Initialize application logging.
 setup_logging()
@@ -44,6 +44,7 @@ app.mount(
 
 # Register API routers.
 app.include_router(subjects_router)
+app.include_router(teachers_router)
 
 # Add basic HTTP security headers.
 @app.middleware("http")
