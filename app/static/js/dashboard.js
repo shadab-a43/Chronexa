@@ -7,7 +7,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const settingsLink = document.getElementById("settings-link");
     const settingsOverlay = document.getElementById("settings-overlay");
     const settingsForm = document.getElementById("settings-form");
-
     const closeSettings = document.getElementById("close-settings");
     const cancelSettings = document.getElementById("cancel-settings");
 
@@ -23,8 +22,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const navigationLinks = document.querySelectorAll(
         ".navigation .nav-link[data-page]"
     );
+
     const dashboardPage = document.getElementById("dashboard-page");
     const subjectsPage = document.getElementById("subjects-page");
+    const teachersPage = document.getElementById("teachers-page");
     const breadcrumb = document.getElementById("breadcrumb");
 
     // Subjects elements
@@ -51,6 +52,32 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let subjects = [];
     let editingSubjectId = null;
+
+    // Teachers elements
+    const teachersList = document.getElementById("teachers-list");
+    const teachersMessage = document.getElementById("teachers-message");
+    const teacherCount = document.getElementById("teacher-count");
+    const teacherSearch = document.getElementById("teacher-search");
+
+    const addTeacherButton = document.getElementById("add-teacher-button");
+    const teacherOverlay = document.getElementById("teacher-overlay");
+    const teacherForm = document.getElementById("teacher-form");
+
+    const teacherModalTitle = document.getElementById("teacher-modal-title");
+    const teacherNameInput = document.getElementById("teacher-name");
+    const teacherDepartmentInput = document.getElementById("teacher-department");
+    const teacherDesignationInput = document.getElementById("teacher-designation");
+    const teacherEmailInput = document.getElementById("teacher-email");
+    const teacherPhoneInput = document.getElementById("teacher-phone");
+    const teacherDescriptionInput = document.getElementById("teacher-description");
+
+    const closeTeacherModal = document.getElementById("close-teacher-modal");
+    const cancelTeacherButton = document.getElementById("cancel-teacher");
+    const teacherFormMessage = document.getElementById("teacher-form-message");
+    const saveTeacherButton = document.getElementById("save-teacher-button");
+
+    let teachers = [];
+    let editingTeacherId = null;
 
     // Display current date.
     function updateDate() {
@@ -158,12 +185,15 @@ document.addEventListener("DOMContentLoaded", () => {
         setTimeout(hideSettings, 700);
     });
 
-    // Navigate between dashboard pages.
+    // Navigate between pages.
     function showPage(page) {
+        const showDashboard = page === "dashboard";
         const showSubjects = page === "subjects";
+        const showTeachers = page === "teachers";
 
-        dashboardPage.hidden = showSubjects;
+        dashboardPage.hidden = !showDashboard;
         subjectsPage.hidden = !showSubjects;
+        teachersPage.hidden = !showTeachers;
 
         navigationLinks.forEach((link) => {
             link.classList.toggle(
@@ -172,12 +202,20 @@ document.addEventListener("DOMContentLoaded", () => {
             );
         });
 
-        breadcrumb.textContent = showSubjects
-            ? "Workspace / Subjects"
-            : "Workspace / Dashboard";
+        const pageNames = {
+            dashboard: "Workspace / Dashboard",
+            subjects: "Workspace / Subjects",
+            teachers: "Workspace / Teachers",
+        };
+
+        breadcrumb.textContent = pageNames[page] || "Workspace";
 
         if (showSubjects) {
             loadSubjects();
+        }
+
+        if (showTeachers) {
+            loadTeachers();
         }
     }
 
@@ -188,7 +226,25 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // Subject messages.
+    // API error handling.
+    async function getErrorMessage(response) {
+        try {
+            const data = await response.json();
+
+            if (data.detail) {
+                return data.detail;
+            }
+
+            return data.error?.message || "Something went wrong.";
+        } catch {
+            return "Something went wrong. Please try again.";
+        }
+    }
+
+    // ==============================
+    // SUBJECT MANAGEMENT
+    // ==============================
+
     function showSubjectsMessage(message, type = "") {
         subjectsMessage.textContent = message;
         subjectsMessage.className = "subjects-message";
@@ -207,22 +263,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    // API error handling.
-    async function getErrorMessage(response) {
-        try {
-            const data = await response.json();
-
-            if (data.detail) {
-                return data.detail;
-            }
-
-            return data.error?.message || "Something went wrong.";
-        } catch {
-            return "Something went wrong. Please try again.";
-        }
-    }
-
-    // Load subjects from backend.
     async function loadSubjects() {
         subjectsList.innerHTML = "";
         showSubjectsMessage("Loading subjects...");
@@ -253,7 +293,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    // Render subject cards safely.
     function renderSubjects() {
         subjectsList.innerHTML = "";
 
@@ -352,7 +391,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     semesterFilter.addEventListener("change", renderSubjects);
 
-    // Subject form modal.
     function openSubjectForm(subject = null) {
         subjectForm.reset();
         showSubjectFormMessage("");
@@ -382,6 +420,8 @@ document.addEventListener("DOMContentLoaded", () => {
         subjectForm.reset();
         showSubjectFormMessage("");
         editingSubjectId = null;
+        saveSubjectButton.disabled = false;
+        saveSubjectButton.textContent = "Save Subject";
     }
 
     addSubjectButton.addEventListener("click", () => {
@@ -397,7 +437,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // Create or update a subject.
     subjectForm.addEventListener("submit", async (event) => {
         event.preventDefault();
 
@@ -444,9 +483,11 @@ document.addEventListener("DOMContentLoaded", () => {
             description: description || null,
         };
 
-        const isEditing = editingSubjectId !== null;
+        const currentEditingId = editingSubjectId;
+        const isEditing = currentEditingId !== null;
+
         const url = isEditing
-            ? `/api/subjects/${editingSubjectId}`
+            ? `/api/subjects/${currentEditingId}`
             : "/api/subjects/";
 
         saveSubjectButton.disabled = true;
@@ -466,7 +507,6 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             hideSubjectForm();
-
             await loadSubjects();
 
             showSubjectsMessage(
@@ -483,13 +523,14 @@ document.addEventListener("DOMContentLoaded", () => {
             );
         } finally {
             saveSubjectButton.disabled = false;
-            saveSubjectButton.textContent = editingSubjectId !== null
-                ? "Update Subject"
-                : "Save Subject";
+
+            if (!subjectOverlay.hidden) {
+                saveSubjectButton.textContent =
+                    editingSubjectId !== null ? "Update Subject" : "Save Subject";
+            }
         }
     });
 
-    // Delete a subject.
     async function deleteSubject(subject) {
         const confirmed = window.confirm(
             `Are you sure you want to delete "${subject.name}"?`
@@ -522,13 +563,346 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    // ==============================
+    // TEACHER MANAGEMENT
+    // ==============================
+
+    function showTeachersMessage(message, type = "") {
+        teachersMessage.textContent = message;
+        teachersMessage.className = "subjects-message";
+
+        if (type) {
+            teachersMessage.classList.add(type);
+        }
+    }
+
+    function showTeacherFormMessage(message, type = "") {
+        teacherFormMessage.textContent = message;
+        teacherFormMessage.className = "";
+
+        if (type) {
+            teacherFormMessage.classList.add(type);
+        }
+    }
+
+    // Load teachers from backend.
+    async function loadTeachers() {
+        teachersList.innerHTML = "";
+        showTeachersMessage("Loading teachers...");
+        teacherCount.textContent = "Your Teachers";
+
+        try {
+            const response = await fetch("/api/teachers/");
+
+            if (!response.ok) {
+                throw new Error(await getErrorMessage(response));
+            }
+
+            teachers = await response.json();
+
+            teacherCount.textContent =
+                `Your Teachers (${teachers.length})`;
+
+            showTeachersMessage("");
+            renderTeachers();
+
+        } catch (error) {
+            teachersList.innerHTML = "";
+
+            showTeachersMessage(
+                error.message || "Unable to load teachers.",
+                "error"
+            );
+        }
+    }
+
+    // Render teacher cards safely.
+    function renderTeachers() {
+        teachersList.innerHTML = "";
+
+        const searchTerm = teacherSearch.value.trim().toLowerCase();
+
+        const filteredTeachers = teachers.filter((teacher) => {
+            const searchableText = [
+                teacher.name,
+                teacher.department,
+                teacher.designation,
+                teacher.email,
+                teacher.phone,
+            ].join(" ").toLowerCase();
+
+            return searchableText.includes(searchTerm);
+        });
+
+        if (filteredTeachers.length === 0) {
+            const emptyState = document.createElement("div");
+            emptyState.className = "subjects-empty";
+
+            const heading = document.createElement("h3");
+            const description = document.createElement("p");
+
+            if (teachers.length === 0) {
+                heading.textContent = "No teachers added yet";
+                description.textContent =
+                    "Add your college teachers to organize your academic workspace.";
+            } else {
+                heading.textContent = "No matching teachers found";
+                description.textContent =
+                    "Try searching with another name, department or designation.";
+            }
+
+            emptyState.append(heading, description);
+            teachersList.appendChild(emptyState);
+            return;
+        }
+
+        filteredTeachers.forEach((teacher) => {
+            const card = document.createElement("article");
+            card.className = "subject-card";
+
+            const header = document.createElement("div");
+            header.className = "subject-card-header";
+
+            const details = document.createElement("div");
+
+            const title = document.createElement("h3");
+            title.textContent = teacher.name;
+
+            const department = document.createElement("p");
+            department.className = "teacher-department";
+            department.textContent =
+                teacher.department || "Department not specified";
+
+            details.append(title, department);
+
+            const designation = document.createElement("span");
+            designation.className = "subject-semester";
+            designation.textContent =
+                teacher.designation || "Teacher";
+
+            header.append(details, designation);
+
+            const contactDetails = document.createElement("div");
+            contactDetails.className = "teacher-details";
+
+            const email = document.createElement("span");
+            email.textContent = `Email: ${teacher.email || "Not provided"}`;
+
+            const phone = document.createElement("span");
+            phone.textContent = `Phone: ${teacher.phone || "Not provided"}`;
+
+            contactDetails.append(email, phone);
+
+            const description = document.createElement("p");
+            description.className = "teacher-description";
+            description.textContent =
+                teacher.description || "No description provided.";
+
+            const footer = document.createElement("div");
+            footer.className = "subject-card-footer";
+
+            const label = document.createElement("span");
+            label.className = "subject-credits";
+            label.textContent = "Teacher Information";
+
+            const actions = document.createElement("div");
+            actions.className = "subject-actions";
+
+            const editButton = document.createElement("button");
+            editButton.type = "button";
+            editButton.textContent = "Edit";
+            editButton.addEventListener("click", () => {
+                openTeacherForm(teacher);
+            });
+
+            const deleteButton = document.createElement("button");
+            deleteButton.type = "button";
+            deleteButton.className = "delete-subject";
+            deleteButton.textContent = "Delete";
+            deleteButton.addEventListener("click", () => {
+                deleteTeacher(teacher);
+            });
+
+            actions.append(editButton, deleteButton);
+            footer.append(label, actions);
+
+            card.append(header, contactDetails, description, footer);
+            teachersList.appendChild(card);
+        });
+    }
+
+    // Search teachers.
+    teacherSearch.addEventListener("input", renderTeachers);
+
+    // Open teacher form.
+    function openTeacherForm(teacher = null) {
+        teacherForm.reset();
+        showTeacherFormMessage("");
+
+        editingTeacherId = teacher ? teacher.id : null;
+
+        if (teacher) {
+            teacherModalTitle.textContent = "Edit Teacher";
+            saveTeacherButton.textContent = "Update Teacher";
+
+            teacherNameInput.value = teacher.name;
+            teacherDepartmentInput.value = teacher.department || "";
+            teacherDesignationInput.value = teacher.designation || "";
+            teacherEmailInput.value = teacher.email || "";
+            teacherPhoneInput.value = teacher.phone || "";
+            teacherDescriptionInput.value = teacher.description || "";
+        } else {
+            teacherModalTitle.textContent = "Add Teacher";
+            saveTeacherButton.textContent = "Save Teacher";
+        }
+
+        teacherOverlay.hidden = false;
+        teacherNameInput.focus();
+    }
+
+    // Close teacher form.
+    function hideTeacherForm() {
+        teacherOverlay.hidden = true;
+        teacherForm.reset();
+        showTeacherFormMessage("");
+        editingTeacherId = null;
+        saveTeacherButton.disabled = false;
+        saveTeacherButton.textContent = "Save Teacher";
+    }
+
+    addTeacherButton.addEventListener("click", () => {
+        openTeacherForm();
+    });
+
+    closeTeacherModal.addEventListener("click", hideTeacherForm);
+    cancelTeacherButton.addEventListener("click", hideTeacherForm);
+
+    teacherOverlay.addEventListener("click", (event) => {
+        if (event.target === teacherOverlay) {
+            hideTeacherForm();
+        }
+    });
+
+    // Create or update a teacher.
+    teacherForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const name = teacherNameInput.value.trim();
+        const department = teacherDepartmentInput.value.trim();
+        const designation = teacherDesignationInput.value.trim();
+        const email = teacherEmailInput.value.trim();
+        const phone = teacherPhoneInput.value.trim();
+        const description = teacherDescriptionInput.value.trim();
+
+        if (name.length < 2) {
+            showTeacherFormMessage(
+                "Teacher name must contain at least 2 characters.",
+                "error"
+            );
+            teacherNameInput.focus();
+            return;
+        }
+
+        const payload = {
+            name,
+            department: department || null,
+            designation: designation || null,
+            email: email || null,
+            phone: phone || null,
+            description: description || null,
+        };
+
+        const currentEditingId = editingTeacherId;
+        const isEditing = currentEditingId !== null;
+
+        const url = isEditing
+            ? `/api/teachers/${currentEditingId}`
+            : "/api/teachers/";
+
+        saveTeacherButton.disabled = true;
+        saveTeacherButton.textContent =
+            isEditing ? "Updating..." : "Saving...";
+
+        try {
+            const response = await fetch(url, {
+                method: isEditing ? "PUT" : "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(payload),
+            });
+
+            if (!response.ok) {
+                throw new Error(await getErrorMessage(response));
+            }
+
+            hideTeacherForm();
+            await loadTeachers();
+
+            showTeachersMessage(
+                isEditing
+                    ? "Teacher updated successfully."
+                    : "Teacher added successfully.",
+                "success"
+            );
+
+        } catch (error) {
+            showTeacherFormMessage(
+                error.message || "Unable to save teacher.",
+                "error"
+            );
+        } finally {
+            saveTeacherButton.disabled = false;
+
+            if (!teacherOverlay.hidden) {
+                saveTeacherButton.textContent =
+                    editingTeacherId !== null ? "Update Teacher" : "Save Teacher";
+            }
+        }
+    });
+
+    // Delete a teacher.
+    async function deleteTeacher(teacher) {
+        const confirmed = window.confirm(
+            `Are you sure you want to delete "${teacher.name}"?`
+        );
+
+        if (!confirmed) {
+            return;
+        }
+
+        showTeachersMessage("Deleting teacher...");
+
+        try {
+            const response = await fetch(
+                `/api/teachers/${teacher.id}`,
+                { method: "DELETE" }
+            );
+
+            if (!response.ok) {
+                throw new Error(await getErrorMessage(response));
+            }
+
+            await loadTeachers();
+            showTeachersMessage("Teacher deleted successfully.", "success");
+
+        } catch (error) {
+            showTeachersMessage(
+                error.message || "Unable to delete teacher.",
+                "error"
+            );
+        }
+    }
+
     // Escape key closes active modal.
     document.addEventListener("keydown", (event) => {
         if (event.key !== "Escape") {
             return;
         }
 
-        if (!subjectOverlay.hidden) {
+        if (!teacherOverlay.hidden) {
+            hideTeacherForm();
+        } else if (!subjectOverlay.hidden) {
             hideSubjectForm();
         } else if (!settingsOverlay.hidden) {
             hideSettings();
