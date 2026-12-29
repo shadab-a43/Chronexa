@@ -28,6 +28,9 @@
                 <a href="#" class="nav-link" data-page="teachers">
                     <span>♙</span> Teachers
                 </a>
+                <a href="#" class="nav-link" data-page="classrooms">
+                    <span>▦</span> Classrooms
+                </a>
                 <a href="#" class="nav-link"><span>▦</span> Timetable</a>
                 <a href="#" class="nav-link"><span>▤</span> Tasks</a>
                 <a href="#" class="nav-link"><span>◷</span> Attendance</a>
@@ -260,6 +263,44 @@
                 </section>
             </section>
 
+            <!-- Classrooms page -->
+            <section id="classrooms-page" hidden>
+                <section class="page-heading">
+                    <div>
+                        <p class="eyebrow">ACADEMIC MANAGEMENT</p>
+                        <h1>My Classrooms</h1>
+                        <p class="welcome-subtitle">
+                            Manage classrooms, laboratories and lecture halls.
+                        </p>
+                    </div>
+
+                    <button class="primary-button" id="add-classroom-button" type="button">
+                        + Add Classroom
+                    </button>
+                </section>
+
+                <section class="subjects-toolbar">
+                    <div>
+                        <h3 id="classroom-count">Your Classrooms</h3>
+                        <p>Rooms available in your academic workspace</p>
+                    </div>
+
+                    <input
+                        type="search"
+                        id="classroom-search"
+                        placeholder="Search classrooms..."
+                        aria-label="Search classrooms"
+                    >
+                </section>
+
+                <div id="classrooms-message" class="subjects-message"
+                     role="status" aria-live="polite"></div>
+
+                <section id="classrooms-list" class="subjects-grid">
+                    <!-- Classrooms are loaded from the API. -->
+                </section>
+            </section>
+
             <footer class="footer">
                 <span>© 2026 Chronexa</span>
                 <span>Plan smarter. Study better.</span>
@@ -382,6 +423,88 @@
                 </div>
 
                 <p id="teacher-form-message" role="status"></p>
+            </form>
+        </section>
+    </div>
+
+    <!-- Classroom form modal -->
+    <div class="modal-overlay" id="classroom-overlay" hidden>
+        <section class="form-modal" role="dialog"
+                 aria-modal="true" aria-labelledby="classroom-modal-title">
+
+            <div class="settings-header">
+                <div>
+                    <h2 id="classroom-modal-title">Add Classroom</h2>
+                    <p>Enter the classroom or facility details.</p>
+                </div>
+                <button type="button" id="close-classroom-modal"
+                        class="close-settings" aria-label="Close form">✕</button>
+            </div>
+
+            <form id="classroom-form">
+                <label for="classroom-name">Room name *</label>
+                <input
+                    type="text"
+                    id="classroom-name"
+                    maxlength="100"
+                    minlength="2"
+                    placeholder="e.g. Room 101"
+                    required
+                >
+
+                <label for="classroom-building">Building</label>
+                <input
+                    type="text"
+                    id="classroom-building"
+                    maxlength="100"
+                    placeholder="e.g. Academic Block A"
+                >
+
+                <div class="form-row">
+                    <div>
+                        <label for="classroom-floor">Floor</label>
+                        <input
+                            type="number"
+                            id="classroom-floor"
+                            min="0"
+                            placeholder="e.g. 1"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="classroom-capacity">Capacity *</label>
+                        <input
+                            type="number"
+                            id="classroom-capacity"
+                            min="1"
+                            placeholder="e.g. 60"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <label for="classroom-room-type">Room type *</label>
+                <select id="classroom-room-type" required>
+                    <option value="classroom">Classroom</option>
+                    <option value="lab">Laboratory</option>
+                    <option value="lecture_hall">Lecture Hall</option>
+                </select>
+
+                <label for="classroom-description">Description</label>
+                <textarea
+                    id="classroom-description"
+                    maxlength="1000"
+                    placeholder="Optional room details"
+                ></textarea>
+
+                <div class="settings-actions">
+                    <button type="button" id="cancel-classroom">Cancel</button>
+                    <button type="submit" id="save-classroom-button">
+                        Save Classroom
+                    </button>
+                </div>
+
+                <p id="classroom-form-message" role="status"></p>
             </form>
         </section>
     </div>
