@@ -6,6 +6,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
+from fastapi.encoders import jsonable_encoder
 
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
@@ -14,6 +15,7 @@ from app.core.logging_config import setup_logging, logger
 from app.routes.subjects import router as subjects_router
 from app.routes.teachers import router as teachers_router
 from app.routes.classrooms import router as classrooms_router
+from app.routes.lectures import router as lectures_router
 
 
 # Initialize application logging.
@@ -49,6 +51,7 @@ app.mount(
 app.include_router(subjects_router)
 app.include_router(teachers_router)
 app.include_router(classrooms_router)
+app.include_router(lectures_router)
 
 
 # Add basic HTTP security headers.
@@ -93,14 +96,14 @@ async def validation_exception_handler(
 ):
     return JSONResponse(
         status_code=422,
-        content={
+        content=jsonable_encoder({
             "success": False,
             "error": {
                 "type": "ValidationError",
                 "message": "Request validation failed.",
                 "details": exc.errors(),
             },
-        },
+        }),
     )
 
 
