@@ -1,3 +1,4 @@
+
 # Chronexa
 
 ### Plan smarter. Study better. Never miss what's next.
@@ -9,7 +10,7 @@ Chronexa is a Smart Academic Planner designed to help students organize their ac
 - **Project Name:** Chronexa
 - **Version:** 0.1.0
 - **Project Type:** Smart Academic Planner
-- **Development Status:** Phase 2 – Dashboard and Personalization (In Progress)
+- **Development Status:** Phase 3 – Academic Management (Implementation Completed)
 - **Python Version:** 3.12
 - **Database:** SQLite
 
@@ -90,7 +91,7 @@ Implemented components:
 
 ### Phase 2 – Dashboard and Personalization
 
-**Status: In Progress**
+**Status: Completed**
 
 Implemented components:
 
@@ -116,6 +117,158 @@ Implemented components:
 - Existing database tests: 3 passed.
 - Existing error handling and security tests: 5 passed.
 - **Total: 15 tests passed.**
+
+### Phase 3 – Academic Management
+
+**Status: Implementation Completed**
+
+Phase 3 introduces the academic management foundation required for managing subjects, teachers, classrooms, lectures, and timetable information.
+
+#### Subjects Management
+
+**Status: Completed**
+
+Implemented components:
+
+- SQLAlchemy Subject database model.
+- Subject database migration using Alembic.
+- Pydantic schemas for subject creation, updates, and responses.
+- Subject service layer for database operations.
+- REST API endpoints for subject management.
+- Subject creation, listing, retrieval, updating, and deletion.
+- Subject name and semester uniqueness validation.
+- Semester and credit validation.
+- Dashboard integration with a dedicated Subjects page.
+- Add, edit, and delete subject functionality.
+- Semester-based subject filtering.
+- Responsive subject cards and form modal.
+- API error handling and duplicate-subject feedback.
+- Existing dashboard personalization and theme functionality preserved.
+
+**Verification:**
+
+- Subject API and CRUD operations: Passed.
+- Subject validation and duplicate handling: Passed.
+- Subjects frontend integration: Manually tested.
+- Subject creation and persistence after refresh: Passed.
+- Subject editing and deletion: Passed.
+- Semester filtering: Passed.
+- Automated subject tests: 8 passed.
+
+#### Teachers Management
+
+**Status: Completed**
+
+Implemented components:
+
+- SQLAlchemy Teacher database model.
+- Teacher database migration using Alembic.
+- Pydantic schemas for teacher creation, updates, and responses.
+- Teacher service layer for database operations.
+- REST API endpoints for teacher management.
+- Teacher creation, listing, retrieval, updating, and deletion.
+- Teacher information fields including name, department, designation, email, phone, and description.
+- Teacher name validation.
+- Dashboard integration with a dedicated Teachers page.
+- Add, edit, and delete teacher functionality.
+- Teacher search functionality.
+- Responsive teacher cards and form modal.
+- API error handling.
+- Existing Subjects and Dashboard functionality preserved.
+
+**Verification:**
+
+- Teacher API and CRUD operations: Passed.
+- Teacher validation and not-found handling: Passed.
+- Teachers frontend integration: Manually tested.
+- Teacher creation and persistence after refresh: Passed.
+- Teacher editing and deletion: Passed.
+- Teacher search: Manually tested.
+- Automated teacher tests: 7 passed.
+
+#### Classrooms Management
+
+**Status: Completed**
+
+Implemented components:
+
+- SQLAlchemy Classroom database model.
+- Classroom database migration using Alembic.
+- Pydantic schemas for classroom creation, updates, and responses.
+- Classroom service layer for database operations.
+- REST API endpoints for classroom management.
+- Classroom creation, listing, retrieval, updating, and deletion.
+- Classroom capacity validation.
+- Room type validation.
+- Dashboard integration with a dedicated Classrooms page.
+- Add, edit, and delete classroom functionality.
+- Classroom search functionality.
+- Responsive classroom cards and form modal.
+- API error handling and not-found handling.
+
+**Verification:**
+
+- Classroom API and CRUD operations: Passed.
+- Classroom capacity and room type validation: Passed.
+- Classrooms frontend integration: Manually tested.
+- Classroom creation and persistence after refresh: Passed.
+- Classroom editing and deletion: Passed.
+- Classroom search: Manually tested.
+- Automated classroom tests: 10 passed.
+
+#### Lectures and Timetable Management
+
+**Status: Completed**
+
+Implemented components:
+
+- SQLAlchemy Lecture database model.
+- Lecture database migration using Alembic.
+- Pydantic schemas for lecture creation, updates, and responses.
+- Lecture service layer for database operations.
+- REST API endpoints for lecture management.
+- Lecture creation, listing, retrieval, updating, and deletion.
+- Subject, teacher, and classroom relationships through foreign keys.
+- Day-of-week validation.
+- Start and end time validation.
+- Lecture type support: Lecture, Lab, and Tutorial.
+- Lecture description support.
+- Teacher schedule conflict detection.
+- Classroom schedule conflict detection.
+- Back-to-back lectures allowed when time slots do not overlap.
+- Dashboard integration with a dedicated Lectures and Timetable page.
+- Add, edit, and delete lecture functionality.
+- Subject, teacher, and classroom selection in lecture forms.
+- Day-based timetable filtering.
+- Responsive lecture cards and form modal.
+- API error handling for invalid references and scheduling conflicts.
+
+**Verification:**
+
+- Lecture API and CRUD operations: Passed.
+- Lecture time and reference validation: Passed.
+- Teacher schedule conflict detection: Passed.
+- Classroom schedule conflict detection: Passed.
+- Back-to-back lecture handling: Passed.
+- Lectures frontend integration: Manually tested.
+- Lecture creation and persistence after refresh: Passed.
+- Lecture editing and deletion: Passed.
+- Automated lecture tests: 15 passed.
+
+**Overall Phase 3 Verification:**
+
+- Subjects tests: 8 passed.
+- Teachers tests: 7 passed.
+- Classrooms tests: 10 passed.
+- Lectures tests: 15 passed.
+- Dashboard tests: 7 passed.
+- Database tests: 3 passed.
+- Error handling and security tests: 5 passed.
+- **Full automated test suite: 55 passed.**
+- **Execution time: 4.29 seconds.**
+- Dashboard and all four academic management modules: Manually tested.
+- Add, edit, delete, and refresh functionality: Verified.
+- Existing database data preserved.
 
 ## Getting Started
 
@@ -157,7 +310,13 @@ Copy `.env.example` to `.env` and update the settings if required.
 
 Never commit your private `.env` file.
 
-### 6. Start the application
+### 6. Apply database migrations
+
+```bash
+alembic upgrade head
+```
+
+### 7. Start the application
 
 ```bash
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
@@ -200,6 +359,10 @@ Chronexa/
 │
 ├── alembic/
 │   └── versions/
+│       ├── 001b92a474a5_create_subjects_table.py
+│       ├── 99dd2a870edd_create_teachers_table.py
+│       ├── cdcb64d92b3c_create_classrooms_table.py
+│       └── 8da1799b1531_create_lectures_table.py
 │
 ├── app/
 │   ├── core/
@@ -209,6 +372,31 @@ Chronexa/
 │   ├── database/
 │   │   ├── base.py
 │   │   └── connection.py
+│   │
+│   ├── models/
+│   │   ├── __init__.py
+│   │   ├── subject.py
+│   │   ├── teacher.py
+│   │   ├── classroom.py
+│   │   └── lecture.py
+│   │
+│   ├── routes/
+│   │   ├── subjects.py
+│   │   ├── teachers.py
+│   │   ├── classrooms.py
+│   │   └── lectures.py
+│   │
+│   ├── schemas/
+│   │   ├── subject.py
+│   │   ├── teacher.py
+│   │   ├── classroom.py
+│   │   └── lecture.py
+│   │
+│   ├── services/
+│   │   ├── subject_service.py
+│   │   ├── teacher_service.py
+│   │   ├── classroom_service.py
+│   │   └── lecture_service.py
 │   │
 │   ├── static/
 │   │   ├── css/
@@ -224,7 +412,11 @@ Chronexa/
 ├── tests/
 │   ├── test_dashboard.py
 │   ├── test_database.py
-│   └── test_error_handling.py
+│   ├── test_error_handling.py
+│   ├── test_subjects.py
+│   ├── test_teachers.py
+│   ├── test_classrooms.py
+│   └── test_lectures.py
 │
 ├── logs/
 ├── .env.example

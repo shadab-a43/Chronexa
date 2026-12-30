@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,103 +8,81 @@
     <link rel="stylesheet" href="{{ url_for('static', path='css/dashboard.css') }}">
 </head>
 <body>
-    <div class="app-container">
-        <aside class="sidebar">
-            <div class="brand">
-                <div class="brand-icon">C</div>
-                <span>Chronexa</span>
-            </div>
+<div class="app-container">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">C</div>
+            <span>Chronexa</span>
+        </div>
 
-            <div class="sidebar-label">WORKSPACE</div>
+        <div class="sidebar-label">WORKSPACE</div>
 
-            <nav class="navigation">
-                <a href="/dashboard" class="nav-link active">
-                    <span>◫</span> Dashboard
-                </a>
-                <a href="#" class="nav-link"><span>▦</span> Timetable</a>
-                <a href="#" class="nav-link"><span>▤</span> Tasks</a>
-                <a href="#" class="nav-link"><span>◷</span> Attendance</a>
-                <a href="#" class="nav-link"><span>▥</span> Analytics</a>
-            </nav>
+        <nav class="navigation">
+            <a href="#" class="nav-link active" data-page="dashboard"><span>◫</span> Dashboard</a>
+            <a href="#" class="nav-link" data-page="subjects"><span>▧</span> Subjects</a>
+            <a href="#" class="nav-link" data-page="teachers"><span>♙</span> Teachers</a>
+            <a href="#" class="nav-link" data-page="classrooms"><span>▦</span> Classrooms</a>
+            <a href="#" class="nav-link" data-page="timetable"><span>▦</span> Timetable</a>
+            <a href="#" class="nav-link"><span>▤</span> Tasks</a>
+            <a href="#" class="nav-link"><span>◷</span> Attendance</a>
+            <a href="#" class="nav-link"><span>▥</span> Analytics</a>
+        </nav>
 
-            <div class="sidebar-bottom">
-                <button class="nav-link settings-button" id="settings-link" type="button">
-                    <span>⚙</span> Settings
-                </button>
-
-                <div class="user-profile">
-                    <div class="avatar" id="user-avatar">S</div>
-                    <div>
-                        <strong id="student-name">Student</strong>
-                        <small>My Workspace</small>
-                    </div>
+        <div class="sidebar-bottom">
+            <button class="nav-link settings-button" id="settings-link" type="button">
+                <span>⚙</span> Settings
+            </button>
+            <div class="user-profile">
+                <div class="avatar" id="user-avatar">S</div>
+                <div>
+                    <strong id="student-name">Student</strong>
+                    <small>My Workspace</small>
                 </div>
             </div>
-        </aside>
+        </div>
+    </aside>
 
-        <main class="main-content">
-            <header class="topbar">
-                <p class="breadcrumb">Workspace / Dashboard</p>
-                <button class="theme-toggle" id="theme-toggle" type="button">
-                    ☼ <span>Light Mode</span>
-                </button>
-            </header>
+    <main class="main-content">
+        <header class="topbar">
+            <p class="breadcrumb" id="breadcrumb">Workspace / Dashboard</p>
+            <button class="theme-toggle" id="theme-toggle" type="button">
+                ☼ <span>Light Mode</span>
+            </button>
+        </header>
 
+        <!-- Dashboard -->
+        <div id="dashboard-page">
             <section class="welcome-section">
                 <div>
                     <p class="eyebrow" id="current-date">YOUR ACADEMIC OVERVIEW</p>
                     <h1>Good day, <span id="student-greeting">Student</span> 👋</h1>
-                    <p class="welcome-subtitle">
-                        Here's what's happening with your academics today.
-                    </p>
+                    <p class="welcome-subtitle">Here's what's happening with your academics today.</p>
                 </div>
             </section>
 
             <section class="stats-grid">
                 <article class="stat-card">
-                    <div class="stat-heading">
-                        <span>Today's Classes</span>
-                        <span class="stat-icon blue">▦</span>
-                    </div>
-                    <h2>—</h2>
-                    <p>Classes scheduled for today</p>
+                    <div class="stat-heading"><span>Today's Classes</span><span class="stat-icon blue">▦</span></div>
+                    <h2>—</h2><p>Classes scheduled for today</p>
                 </article>
-
                 <article class="stat-card">
-                    <div class="stat-heading">
-                        <span>Study Hours</span>
-                        <span class="stat-icon purple">◷</span>
-                    </div>
-                    <h2>—</h2>
-                    <p>Study time recorded today</p>
+                    <div class="stat-heading"><span>Study Hours</span><span class="stat-icon purple">◷</span></div>
+                    <h2>—</h2><p>Study time recorded today</p>
                 </article>
-
                 <article class="stat-card">
-                    <div class="stat-heading">
-                        <span>Pending Tasks</span>
-                        <span class="stat-icon orange">▤</span>
-                    </div>
-                    <h2>—</h2>
-                    <p>Tasks waiting for completion</p>
+                    <div class="stat-heading"><span>Pending Tasks</span><span class="stat-icon orange">▤</span></div>
+                    <h2>—</h2><p>Tasks waiting for completion</p>
                 </article>
-
                 <article class="stat-card">
-                    <div class="stat-heading">
-                        <span>Attendance</span>
-                        <span class="stat-icon green">✓</span>
-                    </div>
-                    <h2>—</h2>
-                    <p>Overall attendance percentage</p>
+                    <div class="stat-heading"><span>Attendance</span><span class="stat-icon green">✓</span></div>
+                    <h2>—</h2><p>Overall attendance percentage</p>
                 </article>
             </section>
 
             <section class="content-grid">
-                <article class="panel schedule-panel">
+                <article class="panel">
                     <div class="panel-header">
-                        <div>
-                            <h3>Today's Schedule</h3>
-                            <p>Your lectures and study sessions</p>
-                        </div>
+                        <div><h3>Today's Schedule</h3><p>Your lectures and study sessions</p></div>
                         <span class="panel-tag">TODAY</span>
                     </div>
                     <div class="empty-state">
@@ -115,12 +92,9 @@
                     </div>
                 </article>
 
-                <article class="panel next-lecture-panel">
+                <article class="panel">
                     <div class="panel-header">
-                        <div>
-                            <h3>Next Lecture</h3>
-                            <p>Stay ready for your next class</p>
-                        </div>
+                        <div><h3>Next Lecture</h3><p>Stay ready for your next class</p></div>
                         <span class="stat-icon purple">◷</span>
                     </div>
                     <div class="empty-state compact">
@@ -130,12 +104,9 @@
                     </div>
                 </article>
 
-                <article class="panel deadlines-panel">
+                <article class="panel">
                     <div class="panel-header">
-                        <div>
-                            <h3>Upcoming Deadlines</h3>
-                            <p>Keep track of what's due next</p>
-                        </div>
+                        <div><h3>Upcoming Deadlines</h3><p>Keep track of what's due next</p></div>
                     </div>
                     <div class="empty-state compact">
                         <div class="empty-icon">▤</div>
@@ -144,72 +115,295 @@
                     </div>
                 </article>
 
-                <article class="panel summary-panel">
+                <article class="panel">
                     <div class="panel-header">
-                        <div>
-                            <h3>Daily Summary</h3>
-                            <p>A quick look at your day</p>
-                        </div>
+                        <div><h3>Daily Summary</h3><p>A quick look at your day</p></div>
                     </div>
                     <div class="summary-list">
-                        <div class="summary-item">
-                            <span>Classes completed</span>
-                            <strong>—</strong>
-                        </div>
-                        <div class="summary-item">
-                            <span>Tasks completed</span>
-                            <strong>—</strong>
-                        </div>
-                        <div class="summary-item">
-                            <span>Study time</span>
-                            <strong>—</strong>
-                        </div>
+                        <div class="summary-item"><span>Classes completed</span><strong>—</strong></div>
+                        <div class="summary-item"><span>Tasks completed</span><strong>—</strong></div>
+                        <div class="summary-item"><span>Study time</span><strong>—</strong></div>
                     </div>
                 </article>
             </section>
+        </div>
 
-            <footer class="footer">
-                <span>© 2026 Chronexa</span>
-                <span>Plan smarter. Study better.</span>
-            </footer>
-        </main>
-    </div>
-
-    <!-- Personalization Settings -->
-    <div class="settings-overlay" id="settings-overlay" hidden>
-        <section class="settings-modal" role="dialog"
-                 aria-modal="true" aria-labelledby="settings-title">
-
-            <div class="settings-header">
+        <!-- Subjects -->
+        <section id="subjects-page" hidden>
+            <section class="page-heading">
                 <div>
-                    <h2 id="settings-title">Personalization</h2>
-                    <p>Customize your Chronexa experience.</p>
+                    <p class="eyebrow">ACADEMIC MANAGEMENT</p>
+                    <h1>My Subjects</h1>
+                    <p class="welcome-subtitle">Manage your subjects and academic details.</p>
                 </div>
-                <button type="button" id="close-settings"
-                        class="close-settings" aria-label="Close settings">✕</button>
+                <button class="primary-button" id="add-subject-button" type="button">+ Add Subject</button>
+            </section>
+
+            <section class="subjects-toolbar">
+                <div><h3 id="subject-count">Your Subjects</h3><p>Subjects added to your academic workspace</p></div>
+                <select id="semester-filter" aria-label="Filter by semester">
+                    <option value="all">All Semesters</option>
+                    <option value="1">Semester 1</option><option value="2">Semester 2</option>
+                    <option value="3">Semester 3</option><option value="4">Semester 4</option>
+                    <option value="5">Semester 5</option><option value="6">Semester 6</option>
+                    <option value="7">Semester 7</option><option value="8">Semester 8</option>
+                    <option value="9">Semester 9</option><option value="10">Semester 10</option>
+                    <option value="11">Semester 11</option><option value="12">Semester 12</option>
+                </select>
+            </section>
+            <div id="subjects-message" class="subjects-message" role="status"></div>
+            <section id="subjects-list" class="subjects-grid"></section>
+        </section>
+
+        <!-- Teachers -->
+        <section id="teachers-page" hidden>
+            <section class="page-heading">
+                <div>
+                    <p class="eyebrow">ACADEMIC MANAGEMENT</p>
+                    <h1>My Teachers</h1>
+                    <p class="welcome-subtitle">Manage your faculty members and their details.</p>
+                </div>
+                <button class="primary-button" id="add-teacher-button" type="button">+ Add Teacher</button>
+            </section>
+            <section class="subjects-toolbar">
+                <div><h3 id="teacher-count">Your Teachers</h3><p>Teachers added to your academic workspace</p></div>
+                <input type="search" id="teacher-search" placeholder="Search teachers..." aria-label="Search teachers">
+            </section>
+            <div id="teachers-message" class="subjects-message" role="status"></div>
+            <section id="teachers-list" class="subjects-grid"></section>
+        </section>
+
+        <!-- Classrooms -->
+        <section id="classrooms-page" hidden>
+            <section class="page-heading">
+                <div>
+                    <p class="eyebrow">ACADEMIC MANAGEMENT</p>
+                    <h1>My Classrooms</h1>
+                    <p class="welcome-subtitle">Manage classrooms, laboratories and lecture halls.</p>
+                </div>
+                <button class="primary-button" id="add-classroom-button" type="button">+ Add Classroom</button>
+            </section>
+            <section class="subjects-toolbar">
+                <div><h3 id="classroom-count">Your Classrooms</h3><p>Rooms available in your academic workspace</p></div>
+                <input type="search" id="classroom-search" placeholder="Search classrooms..." aria-label="Search classrooms">
+            </section>
+            <div id="classrooms-message" class="subjects-message" role="status"></div>
+            <section id="classrooms-list" class="subjects-grid"></section>
+        </section>
+
+        <!-- Timetable -->
+        <section id="timetable-page" hidden>
+            <section class="page-heading">
+                <div>
+                    <p class="eyebrow">ACADEMIC MANAGEMENT</p>
+                    <h1>Weekly Timetable</h1>
+                    <p class="welcome-subtitle">Organize and manage your weekly lectures.</p>
+                </div>
+                <button class="primary-button" id="add-lecture-button" type="button">+ Add Lecture</button>
+            </section>
+
+            <section class="subjects-toolbar timetable-toolbar">
+                <div>
+                    <h3 id="lecture-count">Your Lectures</h3>
+                    <p>Your weekly academic schedule</p>
+                </div>
+                <button type="button" class="secondary-button" id="refresh-timetable">↻ Refresh</button>
+            </section>
+
+            <div id="timetable-message" class="subjects-message" role="status" aria-live="polite"></div>
+            <section id="timetable-list" class="timetable-grid"></section>
+        </section>
+
+        <footer class="footer">
+            <span>© 2026 Chronexa</span>
+            <span>Plan smarter. Study better.</span>
+        </footer>
+    </main>
+</div>
+
+<!-- Subject modal -->
+<div class="modal-overlay" id="subject-overlay" hidden>
+    <section class="form-modal" role="dialog" aria-modal="true" aria-labelledby="subject-modal-title">
+        <div class="settings-header">
+            <div><h2 id="subject-modal-title">Add Subject</h2><p>Enter your academic subject details.</p></div>
+            <button type="button" id="close-subject-modal" class="close-settings" aria-label="Close form">✕</button>
+        </div>
+        <form id="subject-form">
+            <label for="subject-name">Subject name *</label>
+            <input type="text" id="subject-name" maxlength="100" minlength="2" placeholder="e.g. Database Management Systems" required>
+            <label for="subject-code">Subject code</label>
+            <input type="text" id="subject-code" maxlength="30" placeholder="e.g. CS301">
+            <div class="form-row">
+                <div>
+                    <label for="subject-semester">Semester *</label>
+                    <select id="subject-semester" required>
+                        <option value="">Select semester</option>
+                        <option value="1">Semester 1</option><option value="2">Semester 2</option>
+                        <option value="3">Semester 3</option><option value="4">Semester 4</option>
+                        <option value="5">Semester 5</option><option value="6">Semester 6</option>
+                        <option value="7">Semester 7</option><option value="8">Semester 8</option>
+                        <option value="9">Semester 9</option><option value="10">Semester 10</option>
+                        <option value="11">Semester 11</option><option value="12">Semester 12</option>
+                    </select>
+                </div>
+                <div><label for="subject-credits">Credits</label><input type="number" id="subject-credits" min="1" placeholder="e.g. 4"></div>
+            </div>
+            <label for="subject-description">Description</label>
+            <textarea id="subject-description" placeholder="Optional subject details"></textarea>
+            <div class="settings-actions">
+                <button type="button" id="cancel-subject">Cancel</button>
+                <button type="submit" id="save-subject-button">Save Subject</button>
+            </div>
+            <p id="subject-form-message" role="status"></p>
+        </form>
+    </section>
+</div>
+
+<!-- Teacher modal -->
+<div class="modal-overlay" id="teacher-overlay" hidden>
+    <section class="form-modal" role="dialog" aria-modal="true" aria-labelledby="teacher-modal-title">
+        <div class="settings-header">
+            <div><h2 id="teacher-modal-title">Add Teacher</h2><p>Enter your faculty member's details.</p></div>
+            <button type="button" id="close-teacher-modal" class="close-settings" aria-label="Close form">✕</button>
+        </div>
+        <form id="teacher-form">
+            <label for="teacher-name">Teacher name *</label>
+            <input type="text" id="teacher-name" maxlength="100" minlength="2" placeholder="e.g. Dr. Rahul Sharma" required>
+            <label for="teacher-department">Department</label>
+            <input type="text" id="teacher-department" maxlength="100" placeholder="e.g. Computer Science">
+            <label for="teacher-designation">Designation</label>
+            <input type="text" id="teacher-designation" maxlength="100" placeholder="e.g. Assistant Professor">
+            <label for="teacher-email">Email</label>
+            <input type="email" id="teacher-email" maxlength="150" placeholder="e.g. teacher@college.edu">
+            <label for="teacher-phone">Phone</label>
+            <input type="tel" id="teacher-phone" maxlength="20" placeholder="e.g. 9876543210">
+            <label for="teacher-description">Description</label>
+            <textarea id="teacher-description" placeholder="Optional teacher details"></textarea>
+            <div class="settings-actions">
+                <button type="button" id="cancel-teacher">Cancel</button>
+                <button type="submit" id="save-teacher-button">Save Teacher</button>
+            </div>
+            <p id="teacher-form-message" role="status"></p>
+        </form>
+    </section>
+</div>
+
+<!-- Classroom modal -->
+<div class="modal-overlay" id="classroom-overlay" hidden>
+    <section class="form-modal" role="dialog" aria-modal="true" aria-labelledby="classroom-modal-title">
+        <div class="settings-header">
+            <div><h2 id="classroom-modal-title">Add Classroom</h2><p>Enter the classroom or facility details.</p></div>
+            <button type="button" id="close-classroom-modal" class="close-settings" aria-label="Close form">✕</button>
+        </div>
+        <form id="classroom-form">
+            <label for="classroom-name">Room name *</label>
+            <input type="text" id="classroom-name" maxlength="100" minlength="2" placeholder="e.g. Room 101" required>
+            <label for="classroom-building">Building</label>
+            <input type="text" id="classroom-building" maxlength="100" placeholder="e.g. Academic Block A">
+            <div class="form-row">
+                <div><label for="classroom-floor">Floor</label><input type="number" id="classroom-floor" min="0" placeholder="e.g. 1"></div>
+                <div><label for="classroom-capacity">Capacity *</label><input type="number" id="classroom-capacity" min="1" placeholder="e.g. 60" required></div>
+            </div>
+            <label for="classroom-room-type">Room type *</label>
+            <select id="classroom-room-type" required>
+                <option value="classroom">Classroom</option>
+                <option value="lab">Laboratory</option>
+                <option value="lecture_hall">Lecture Hall</option>
+            </select>
+            <label for="classroom-description">Description</label>
+            <textarea id="classroom-description" maxlength="1000" placeholder="Optional room details"></textarea>
+            <div class="settings-actions">
+                <button type="button" id="cancel-classroom">Cancel</button>
+                <button type="submit" id="save-classroom-button">Save Classroom</button>
+            </div>
+            <p id="classroom-form-message" role="status"></p>
+        </form>
+    </section>
+</div>
+
+<!-- Lecture modal -->
+<div class="modal-overlay" id="lecture-overlay" hidden>
+    <section class="form-modal" role="dialog" aria-modal="true" aria-labelledby="lecture-modal-title">
+        <div class="settings-header">
+            <div><h2 id="lecture-modal-title">Add Lecture</h2><p>Enter your lecture timetable details.</p></div>
+            <button type="button" id="close-lecture-modal" class="close-settings" aria-label="Close form">✕</button>
+        </div>
+
+        <form id="lecture-form">
+            <label for="lecture-subject">Subject *</label>
+            <select id="lecture-subject" required>
+                <option value="">Select subject</option>
+            </select>
+
+            <label for="lecture-teacher">Teacher *</label>
+            <select id="lecture-teacher" required>
+                <option value="">Select teacher</option>
+            </select>
+
+            <label for="lecture-classroom">Classroom *</label>
+            <select id="lecture-classroom" required>
+                <option value="">Select classroom</option>
+            </select>
+
+            <label for="lecture-day">Day *</label>
+            <select id="lecture-day" required>
+                <option value="Monday">Monday</option>
+                <option value="Tuesday">Tuesday</option>
+                <option value="Wednesday">Wednesday</option>
+                <option value="Thursday">Thursday</option>
+                <option value="Friday">Friday</option>
+                <option value="Saturday">Saturday</option>
+                <option value="Sunday">Sunday</option>
+            </select>
+
+            <div class="form-row">
+                <div><label for="lecture-start-time">Start time *</label><input type="time" id="lecture-start-time" required></div>
+                <div><label for="lecture-end-time">End time *</label><input type="time" id="lecture-end-time" required></div>
             </div>
 
-            <form id="settings-form">
-                <label for="name-input">Your display name</label>
-                <input type="text" id="name-input" maxlength="40"
-                       placeholder="Enter your name" required>
+            <label for="lecture-type">Lecture type *</label>
+            <select id="lecture-type" required>
+                <option value="lecture">Lecture</option>
+                <option value="lab">Laboratory</option>
+                <option value="tutorial">Tutorial</option>
+            </select>
 
-                <label for="theme-select">Appearance</label>
-                <select id="theme-select">
-                    <option value="dark">Dark theme</option>
-                    <option value="light">Light theme</option>
-                </select>
+            <label for="lecture-description">Description</label>
+            <textarea id="lecture-description" maxlength="1000" placeholder="Optional lecture details"></textarea>
 
-                <div class="settings-actions">
-                    <button type="button" id="cancel-settings">Cancel</button>
-                    <button type="submit">Save changes</button>
-                </div>
+            <div class="settings-actions">
+                <button type="button" id="cancel-lecture">Cancel</button>
+                <button type="submit" id="save-lecture-button">Save Lecture</button>
+            </div>
+            <p id="lecture-form-message" role="status"></p>
+        </form>
+    </section>
+</div>
 
-                <p id="settings-message" role="status"></p>
-            </form>
-        </section>
-    </div>
+<!-- Settings modal -->
+<div class="settings-overlay" id="settings-overlay" hidden>
+    <section class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+        <div class="settings-header">
+            <div><h2 id="settings-title">Personalization</h2><p>Customize your Chronexa experience.</p></div>
+            <button type="button" id="close-settings" class="close-settings" aria-label="Close settings">✕</button>
+        </div>
+        <form id="settings-form">
+            <label for="name-input">Your display name</label>
+            <input type="text" id="name-input" maxlength="40" placeholder="Enter your name" required>
+            <label for="theme-select">Appearance</label>
+            <select id="theme-select">
+                <option value="dark">Dark theme</option>
+                <option value="light">Light theme</option>
+            </select>
+            <div class="settings-actions">
+                <button type="button" id="cancel-settings">Cancel</button>
+                <button type="submit">Save changes</button>
+            </div>
+            <p id="settings-message" role="status"></p>
+        </form>
+    </section>
+</div>
 
-    <script src="{{ url_for('static', path='js/dashboard.js') }}"></script>
+<script src="{{ url_for('static', path='js/dashboard.js') }}"></script>
 </body>
 </html>
