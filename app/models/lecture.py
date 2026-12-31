@@ -61,6 +61,14 @@ class Lecture(Base):
         nullable=False,
     )
 
+    academic_class_id: Mapped[int | None] = mapped_column(
+        ForeignKey(
+            "academic_classes.id",
+            ondelete="RESTRICT",
+        ),
+        nullable=True,
+    )
+
     day_of_week: Mapped[str] = mapped_column(
         String(10),
         nullable=False,
