@@ -7,3 +7,6 @@ pydantic-settings==2.16.4
 python-dotenv==1.2.4
 jinja2
 python-multipart
+pwdlib[argon2]
+PyJWT
+email-validator
