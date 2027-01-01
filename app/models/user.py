@@ -19,12 +19,12 @@ class User(Base):
 
     __table_args__ = (
         CheckConstraint(
-            "role IN ('student', 'teacher')",
+            "role IN ('student', 'teacher', 'admin')",
             name="ck_user_role",
         ),
         CheckConstraint(
             "(role = 'teacher' AND teacher_id IS NOT NULL) "
-            "OR (role = 'student' AND teacher_id IS NULL)",
+            "OR (role IN ('student', 'admin') AND teacher_id IS NULL)",
             name="ck_user_role_teacher_link",
         ),
         UniqueConstraint(
