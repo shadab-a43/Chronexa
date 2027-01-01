@@ -1,4 +1,6 @@
 
+from types import SimpleNamespace
+
 import pytest
 
 from fastapi.testclient import TestClient
@@ -8,6 +10,7 @@ from sqlalchemy.pool import StaticPool
 
 from app.database.base import Base
 from app.database.connection import get_db
+from app.dependencies.auth import get_current_user
 from app.main import app
 from app.models.user import User
 from app.models.student_enrollment import StudentEnrollment
@@ -40,19 +43,35 @@ def db_session():
 
 
 @pytest.fixture
-def client(db_session):
+def user_role():
+    return {"role": "admin"}
+
+
+@pytest.fixture
+def client(db_session, user_role):
     previous_overrides = app.dependency_overrides.copy()
 
     def override_get_db():
         yield db_session
 
+    def override_get_current_user():
+        return SimpleNamespace(
+            id=1,
+            role=user_role["role"],
+            is_active=True,
+        )
+
     app.dependency_overrides[get_db] = override_get_db
+    app.dependency_overrides[get_current_user] = (
+        override_get_current_user
+    )
 
-    with TestClient(app) as test_client:
-        yield test_client
-
-    app.dependency_overrides.clear()
-    app.dependency_overrides.update(previous_overrides)
+    try:
+        with TestClient(app) as test_client:
+            yield test_client
+    finally:
+        app.dependency_overrides.clear()
+        app.dependency_overrides.update(previous_overrides)
 
 
 @pytest.fixture
@@ -79,6 +98,10 @@ def create_test_class(client, payload=None):
         json=payload,
     )
 
+
+# --------------------------------------------------
+# ADMIN CRUD TESTS
+# --------------------------------------------------
 
 def test_create_academic_class(client, class_payload):
     response = client.post(
@@ -133,9 +156,7 @@ def test_update_academic_class(client, class_payload):
 
     response = client.put(
         f"/api/academic-classes/{class_id}",
-        json={
-            "section": "B",
-        },
+        json={"section": "B"},
     )
 
     assert response.status_code == 200
@@ -145,9 +166,7 @@ def test_update_academic_class(client, class_payload):
 def test_update_academic_class_not_found(client):
     response = client.put(
         "/api/academic-classes/999",
-        json={
-            "section": "B",
-        },
+        json={"section": "B"},
     )
 
     assert response.status_code == 404
@@ -232,3 +251,190 @@ def test_delete_academic_class_with_enrollment_rejected(
     )
 
     assert response.status_code == 409
+
+
+# --------------------------------------------------
+# STUDENT AUTHORIZATION TESTS
+# --------------------------------------------------
+
+def test_student_cannot_create_academic_class(
+    client,
+    user_role,
+    class_payload,
+):
+    user_role["role"] = "student"
+
+    response = client.post(
+        "/api/academic-classes/",
+        json=class_payload,
+    )
+
+    assert response.status_code == 403
+
+
+def test_student_cannot_update_academic_class(
+    client,
+    user_role,
+    class_payload,
+):
+    class_id = create_test_class(
+        client,
+        class_payload,
+    ).json()["id"]
+
+    user_role["role"] = "student"
+
+    response = client.put(
+        f"/api/academic-classes/{class_id}",
+        json={"section": "B"},
+    )
+
+    assert response.status_code == 403
+
+
+def test_student_cannot_delete_academic_class(
+    client,
+    user_role,
+    class_payload,
+):
+    class_id = create_test_class(
+        client,
+        class_payload,
+    ).json()["id"]
+
+    user_role["role"] = "student"
+
+    response = client.delete(
+        f"/api/academic-classes/{class_id}"
+    )
+
+    assert response.status_code == 403
+
+
+# --------------------------------------------------
+# TEACHER AUTHORIZATION TESTS
+# --------------------------------------------------
+
+def test_teacher_cannot_create_academic_class(
+    client,
+    user_role,
+    class_payload,
+):
+    user_role["role"] = "teacher"
+
+    response = client.post(
+        "/api/academic-classes/",
+        json=class_payload,
+    )
+
+    assert response.status_code == 403
+
+
+def test_teacher_cannot_update_academic_class(
+    client,
+    user_role,
+    class_payload,
+):
+    class_id = create_test_class(
+        client,
+        class_payload,
+    ).json()["id"]
+
+    user_role["role"] = "teacher"
+
+    response = client.put(
+        f"/api/academic-classes/{class_id}",
+        json={"section": "B"},
+    )
+
+    assert response.status_code == 403
+
+
+def test_teacher_cannot_delete_academic_class(
+    client,
+    user_role,
+    class_payload,
+):
+    class_id = create_test_class(
+        client,
+        class_payload,
+    ).json()["id"]
+
+    user_role["role"] = "teacher"
+
+    response = client.delete(
+        f"/api/academic-classes/{class_id}"
+    )
+
+    assert response.status_code == 403
+
+
+# --------------------------------------------------
+# STUDENT AND TEACHER READ ACCESS
+# --------------------------------------------------
+
+@pytest.mark.parametrize("role", ["student", "teacher"])
+def test_student_and_teacher_can_list_academic_classes(
+    client,
+    user_role,
+    class_payload,
+    role,
+):
+    create_test_class(client, class_payload)
+
+    user_role["role"] = role
+
+    response = client.get("/api/academic-classes/")
+
+    assert response.status_code == 200
+    assert len(response.json()) == 1
+
+
+@pytest.mark.parametrize("role", ["student", "teacher"])
+def test_student_and_teacher_can_retrieve_academic_class(
+    client,
+    user_role,
+    class_payload,
+    role,
+):
+    class_id = create_test_class(
+        client,
+        class_payload,
+    ).json()["id"]
+
+    user_role["role"] = role
+
+    response = client.get(
+        f"/api/academic-classes/{class_id}"
+    )
+
+    assert response.status_code == 200
+    assert response.json()["id"] == class_id
+
+
+# --------------------------------------------------
+# UNAUTHENTICATED ACCESS TESTS
+# --------------------------------------------------
+
+def test_unauthenticated_user_cannot_list_academic_classes(
+    client,
+):
+    app.dependency_overrides.pop(get_current_user, None)
+
+    response = client.get("/api/academic-classes/")
+
+    assert response.status_code == 401
+
+
+def test_unauthenticated_user_cannot_create_academic_class(
+    client,
+    class_payload,
+):
+    app.dependency_overrides.pop(get_current_user, None)
+
+    response = client.post(
+        "/api/academic-classes/",
+        json=class_payload,
+    )
+
+    assert response.status_code == 401
