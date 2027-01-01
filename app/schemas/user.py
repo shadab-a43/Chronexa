@@ -24,6 +24,7 @@ class UserRegister(BaseModel):
         max_length=128,
     )
 
+    # Public registration allows students and teachers only.
     role: Literal["student", "teacher"]
 
     teacher_id: int | None = Field(
@@ -59,7 +60,7 @@ class UserResponse(BaseModel):
     id: int
     full_name: str
     email: EmailStr
-    role: Literal["student", "teacher"]
+    role: Literal["student", "teacher", "admin"]
     teacher_id: int | None
     is_active: bool
     created_at: datetime
