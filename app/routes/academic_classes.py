@@ -3,6 +3,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
 from app.database.connection import get_db
+from app.dependencies.auth import require_role
 from app.schemas.academic_class import (
     AcademicClassCreate,
     AcademicClassResponse,
@@ -31,6 +32,7 @@ router = APIRouter(
 def create_class(
     class_data: AcademicClassCreate,
     db: Session = Depends(get_db),
+    current_user=Depends(require_role("admin")),
 ):
     academic_class, error = create_academic_class(
         db,
@@ -52,6 +54,9 @@ def create_class(
 )
 def list_classes(
     db: Session = Depends(get_db),
+    current_user=Depends(
+        require_role("admin", "student", "teacher")
+    ),
 ):
     return get_academic_classes(db)
 
@@ -63,6 +68,9 @@ def list_classes(
 def retrieve_class(
     class_id: int,
     db: Session = Depends(get_db),
+    current_user=Depends(
+        require_role("admin", "student", "teacher")
+    ),
 ):
     academic_class = get_academic_class(db, class_id)
 
@@ -83,6 +91,7 @@ def update_class(
     class_id: int,
     update_data: AcademicClassUpdate,
     db: Session = Depends(get_db),
+    current_user=Depends(require_role("admin")),
 ):
     academic_class = get_academic_class(db, class_id)
 
@@ -114,6 +123,7 @@ def update_class(
 def remove_class(
     class_id: int,
     db: Session = Depends(get_db),
+    current_user=Depends(require_role("admin")),
 ):
     academic_class = get_academic_class(db, class_id)
 
