@@ -82,3 +82,50 @@ def authenticate_user(
 
 def generate_login_token(user: User) -> str:
     return create_access_token(user.id)
+
+
+def provision_admin_user(
+    db: Session,
+    full_name: str,
+    email: str,
+    password: str,
+) -> tuple[User | None, str | None]:
+    """Create an admin account through an authorized setup process."""
+
+    normalized_email = email.strip().lower()
+    normalized_name = full_name.strip()
+
+    if len(normalized_name) < 2 or len(normalized_name) > 100:
+        return None, "Full name must be between 2 and 100 characters."
+
+    if not normalized_email:
+        return None, "Email is required."
+
+    if len(password) < 8 or len(password) > 128:
+        return None, "Password must be between 8 and 128 characters."
+
+    existing_user = db.scalar(
+        select(User).where(User.email == normalized_email)
+    )
+
+    if existing_user:
+        return None, "An account with this email already exists."
+
+    admin_user = User(
+        full_name=normalized_name,
+        email=normalized_email,
+        hashed_password=hash_password(password),
+        role="admin",
+        teacher_id=None,
+    )
+
+    try:
+        db.add(admin_user)
+        db.commit()
+        db.refresh(admin_user)
+
+    except Exception:
+        db.rollback()
+        raise
+
+    return admin_user, None
