@@ -1,3 +1,4 @@
+
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
@@ -40,6 +41,14 @@ def get_current_user(
 
 
 def require_role(*allowed_roles: str):
+    valid_roles = {"student", "teacher", "admin"}
+
+    if not allowed_roles:
+        raise ValueError("At least one allowed role must be provided.")
+
+    if not set(allowed_roles).issubset(valid_roles):
+        raise ValueError("One or more invalid user roles were provided.")
+
     def role_checker(
         current_user: User = Depends(get_current_user),
     ) -> User:
