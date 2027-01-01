@@ -18,6 +18,7 @@ from app.routes.classrooms import router as classrooms_router
 from app.routes.lectures import router as lectures_router
 from app.routes.auth import router as auth_router
 from app.routes.academic_classes import router as academic_classes_router
+from app.routes.student_enrollments import router as student_enrollments_router
 
 # Initialize application logging.
 setup_logging()
@@ -55,7 +56,7 @@ app.include_router(classrooms_router)
 app.include_router(lectures_router)
 app.include_router(auth_router)
 app.include_router(academic_classes_router)
-
+app.include_router(student_enrollments_router)
 
 # Add basic HTTP security headers.
 @app.middleware("http")
